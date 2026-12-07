@@ -42,7 +42,7 @@ Each model has `group` (General / Vision / Uncensored / Creative & NSFW), `maker
 
 Notes that save a debugging round: **Qwen3 is a reasoning model** and returns its `<think>…</think>` block verbatim — strip it with `splitReasoning()`, or use Phi-4-mini when you want clean chat output. **Gemma 4 vision** (`Gemma4ForConditionalGeneration`) is *not* supported and must be omitted; Gemma 4 **text** is fine. Target machine is an **M3 Max / 36 GB**, which runs everything here up to ~30B including the 35B-A3B MoE.
 
-**Arch gate:** only add models whose `model_type` is registered in the pinned mlx-swift-lm — check `.build/checkouts/mlx-swift-lm/Libraries/MLXLLM/Models/` and `…/MLXVLM/Models/` (one file per arch). Supported incl. qwen3/qwen3_5(_moe)/llama/mistral/phi/gemma2/gemma3/gemma4(text)/gpt_oss; VLMs qwen3_vl/qwen2_5_vl/gemma3/pixtral/smolvlm2. **Verify a candidate is TEXT** (config has no `vision_config`) unless it's a VLM group entry.
+**Arch gate:** only add models whose `model_type` is registered in the pinned mlx-swift-lm — check `.build/checkouts/mlx-swift-lm/Libraries/MLXLLM/Models/` and `…/MLXVLM/Models/` (one file per arch). Supported incl. qwen3/qwen3_5(_moe)/llama/mistral/phi/gemma2/gemma3/gemma4(text)/gpt_oss; VLMs qwen3_vl/qwen2_5_vl/gemma3/pixtral/smolvlm2. Text entries no longer need text-only builds: Qwen3.5/3.8 (`qwen3_5`), Gemma 4 (`gemma4`, `gemma4_unified`) and Ministral 3 (`mistral3`) ship only as multimodal builds on mlx-community and load and chat fine through llm-run (tested 2026-12-08: qwen3.5-0.8b, gemma4-12b, ministral-3-3b; qwen3.5-4b read a picture). Gemma 4 *vision* still answers as if no picture came — keep Gemma 4 out of the Vision group.
 
 ## `llm-run` harness
 ```bash

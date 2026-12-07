@@ -44,7 +44,7 @@ let reply = try await llm.generate("…")   // free, private, no download
 import LLMKit
 import LLMKitMLX
 
-let engine = MLXLLMEngine(.qwen3_0_6B)                     // 4-bit, ~450 MB, Apache-2.0
+let engine = MLXLLMEngine(.qwen3_5_0_8B)                   // 4-bit, ~700 MB, Apache-2.0
 try await engine.prepare { print("downloading \(Int($0 * 100))%") }   // first run downloads + caches
 let reply = try await LLM(engine).generate("Explain a haiku in one line.")
 ```
@@ -145,7 +145,7 @@ swift test --filter AnthropicLiveTests  # 14 real calls on Haiku 4.5 (ANTHROPIC_
 swift build --product llm-run
 # colocate a Metal library next to the binary (see CLAUDE.md for a source):
 cp <some>/mlx.metallib .build/arm64-apple-macosx/debug/mlx.metallib
-.build/arm64-apple-macosx/debug/llm-run qwen3-0.6b "In one sentence, what is a haiku?"
+.build/arm64-apple-macosx/debug/llm-run qwen3.5-0.8b "In one sentence, what is a haiku?"
 ```
 Xcode app builds bundle the metallib automatically.
 

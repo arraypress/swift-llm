@@ -5,7 +5,7 @@
 //  generation, proving LLMKitMLX works end-to-end on the Metal GPU.
 //
 //  Usage: llm-run [modelID] [prompt]
-//    modelID defaults to qwen3-0.6b (smallest, ~450MB, Apache-2.0).
+//    modelID defaults to qwen3.5-0.8b (smallest, ~700MB, Apache-2.0).
 //
 //  NOTE: mlx-swift needs a Metal library that only ships in Xcode app builds.
 //  To run headless, colocate `mlx.metallib` next to the binary first (see
@@ -46,7 +46,7 @@ import LLMKitMLX
 func eprint(_ s: String) { FileHandle.standardError.write(Data(s.utf8)) }
 
 let args = CommandLine.arguments
-let modelID = args.count > 1 ? args[1] : "qwen3-0.6b"
+let modelID = args.count > 1 ? args[1] : "qwen3.5-0.8b"
 let prompt  = args.count > 2 ? args[2] : "In one sentence, what is a haiku?"
 
 guard let model = MLXModel.all.first(where: { $0.id == modelID }) else {

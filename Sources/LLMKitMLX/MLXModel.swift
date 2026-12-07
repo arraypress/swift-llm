@@ -69,20 +69,15 @@ public struct MLXModel: Sendable, Equatable {
 
     // MARK: - General
 
-    public static let qwen3_0_6B = MLXModel(
-        id: "qwen3-0.6b", repoID: "mlx-community/Qwen3-0.6B-4bit", displayName: "Qwen3 0.6B",
+    public static let qwen3_5_0_8B = MLXModel(
+        id: "qwen3.5-0.8b", repoID: "mlx-community/Qwen3.5-0.8B-4bit", displayName: "Qwen3.5 0.8B",
         maker: qwen, blurb: "Tiny & fast — quick tests, runs anywhere.",
-        approximateSizeMB: 450, license: "Apache-2.0", runsOnMobile: true)
+        approximateSizeMB: 700, license: "Apache-2.0", runsOnMobile: true)
 
-    public static let qwen3_1_7B = MLXModel(
-        id: "qwen3-1.7b", repoID: "mlx-community/Qwen3-1.7B-4bit", displayName: "Qwen3 1.7B",
+    public static let qwen3_5_2B = MLXModel(
+        id: "qwen3.5-2b", repoID: "mlx-community/Qwen3.5-2B-4bit", displayName: "Qwen3.5 2B",
         maker: qwen, blurb: "Small, multilingual, punches above its weight.",
-        approximateSizeMB: 1_100, license: "Apache-2.0", runsOnMobile: true)
-
-    public static let qwen3_4B = MLXModel(
-        id: "qwen3-4b", repoID: "mlx-community/Qwen3-4B-4bit", displayName: "Qwen3 4B",
-        maker: qwen, blurb: "Great everyday chat; strong for its size.",
-        approximateSizeMB: 2_400, license: "Apache-2.0", runsOnMobile: true)
+        approximateSizeMB: 1_700, license: "Apache-2.0", runsOnMobile: true)
 
     public static let phi4Mini = MLXModel(
         id: "phi4-mini", repoID: "mlx-community/Phi-4-mini-instruct-4bit", displayName: "Phi-4-mini",
@@ -94,50 +89,57 @@ public struct MLXModel: Sendable, Equatable {
         maker: hf, blurb: "Long-context specialist.",
         approximateSizeMB: 1_800, license: "Apache-2.0", runsOnMobile: true)
 
-    public static let mistralSmall3 = MLXModel(
-        id: "mistral-small-3", repoID: "mlx-community/Mistral-Small-3-Instruct-4bit", displayName: "Mistral Small 3",
+    public static let ministral3_3B = MLXModel(
+        id: "ministral-3-3b", repoID: "mlx-community/Ministral-3-3B-Instruct-2512-4bit", displayName: "Ministral 3 3B",
+        maker: mistral, blurb: "The on-device chat sweet spot.",
+        approximateSizeMB: 2_800, license: "Apache-2.0", runsOnMobile: true)
+
+    public static let ministral3_8B = MLXModel(
+        id: "ministral-3-8b", repoID: "mlx-community/Ministral-3-8B-Instruct-2512-4bit", displayName: "Ministral 3 8B",
         maker: mistral, blurb: "Fast, capable all-rounder.",
-        approximateSizeMB: 4_500, license: "Apache-2.0", runsOnMobile: false)
+        approximateSizeMB: 5_600, license: "Apache-2.0", runsOnMobile: false)
 
-    public static let llama3_2_1B = MLXModel(
-        id: "llama-3.2-1b", repoID: "mlx-community/Llama-3.2-1B-Instruct-4bit", displayName: "Llama 3.2 1B",
-        maker: meta, blurb: "Ultra-light — runs on any modern iPhone.",
-        approximateSizeMB: 700, license: "Llama 3.2 Community", runsOnMobile: true)
+    public static let ministral3_14B = MLXModel(
+        id: "ministral-3-14b", repoID: "mlx-community/Ministral-3-14B-Instruct-2512-4bit", displayName: "Ministral 3 14B",
+        maker: mistral, blurb: "Mistral's strongest that fits easily on a Mac.",
+        approximateSizeMB: 8_500, license: "Apache-2.0", runsOnMobile: false)
 
-    public static let llama3_2_3B = MLXModel(
-        id: "llama-3.2-3b", repoID: "mlx-community/Llama-3.2-3B-Instruct-4bit", displayName: "Llama 3.2 3B",
-        maker: meta, blurb: "The on-device chat sweet spot.",
-        approximateSizeMB: 1_800, license: "Llama 3.2 Community", runsOnMobile: true)
-
-    public static let llama3_1_8B = MLXModel(
-        id: "llama-3.1-8b", repoID: "mlx-community/Meta-Llama-3.1-8B-Instruct-4bit", displayName: "Llama 3.1 8B",
-        maker: meta, blurb: "Strong general Llama; easy on a Mac.",
-        approximateSizeMB: 4_500, license: "Llama 3.1 Community", runsOnMobile: false)
+    public static let gemma4_12B = MLXModel(
+        id: "gemma4-12b", repoID: "mlx-community/gemma-4-12B-it-4bit", displayName: "Gemma 4 12B",
+        maker: google, blurb: "Google's mid-size Gemma — strong and quick.",
+        approximateSizeMB: 6_800, license: "Apache-2.0", runsOnMobile: false)
 
     public static let gptOSS20B = MLXModel(
         id: "gpt-oss-20b", repoID: "mlx-community/gpt-oss-20b-MXFP4-Q8", displayName: "GPT-OSS 20B",
         maker: openai, blurb: "OpenAI's open model — strong reasoning.",
         approximateSizeMB: 12_100, license: "Apache-2.0", runsOnMobile: false)
 
-    public static let gemma3_27B = MLXModel(
-        id: "gemma3-27b", repoID: "mlx-community/gemma-3-text-27b-it-4bit", displayName: "Gemma 3 27B",
-        maker: google, blurb: "Google's flagship open model.",
-        approximateSizeMB: 16_000, license: "Gemma Terms", runsOnMobile: false)
+    public static let gemma4_26B_A4B = MLXModel(
+        id: "gemma4-26b-a4b", repoID: "mlx-community/gemma-4-26b-a4b-it-4bit", displayName: "Gemma 4 26B MoE",
+        maker: google, blurb: "Google's flagship open model — 26B MoE, 4B active, fast.",
+        approximateSizeMB: 15_400, license: "Apache-2.0", runsOnMobile: false)
+
+    public static let qwen3_8_27B = MLXModel(
+        id: "qwen3.8-27b", repoID: "mlx-community/Qwen3.8-27B-4bit", displayName: "Qwen3.8 27B",
+        maker: qwen, blurb: "The strongest here — coding and instructions; needs ~20 GB.",
+        approximateSizeMB: 16_100, license: "Apache-2.0", runsOnMobile: false)
 
     // MARK: - Vision (accept image input)
 
-    public static let qwen3VL_4B = MLXModel(
-        id: "qwen3-vl-4b", repoID: "mlx-community/Qwen3-VL-4B-Instruct-4bit", displayName: "Qwen3-VL 4B",
-        maker: qwen, blurb: "Sees images — describe, read, or reason about a picture.",
+    public static let qwen3_5_4B = MLXModel(
+        id: "qwen3.5-4b", repoID: "mlx-community/Qwen3.5-4B-MLX-4bit", displayName: "Qwen3.5 4B",
+        maker: qwen, blurb: "Sees images — describe, read, or reason about a picture; chats well too.",
         approximateSizeMB: 3_100, license: "Apache-2.0", runsOnMobile: true,
         group: .vision, supportsVision: true)
 
-    public static let qwen3VL_8B = MLXModel(
-        id: "qwen3-vl-8b", repoID: "mlx-community/Qwen3-VL-8B-Instruct-4bit", displayName: "Qwen3-VL 8B",
+    public static let qwen3_5_9B = MLXModel(
+        id: "qwen3.5-9b", repoID: "mlx-community/Qwen3.5-9B-4bit", displayName: "Qwen3.5 9B",
         maker: qwen, blurb: "Bigger vision model — sharper image understanding.",
-        approximateSizeMB: 5_800, license: "Apache-2.0", runsOnMobile: false,
+        approximateSizeMB: 6_000, license: "Apache-2.0", runsOnMobile: false,
         group: .vision, supportsVision: true)
 
+    // Gemma 4's vision side does not load in the pinned mlx-swift-lm (it answers as if
+    // no picture came), so Gemma 3 stays the Google vision voice.
     public static let gemma3VL_4B = MLXModel(
         id: "gemma3-vl-4b", repoID: "mlx-community/gemma-3-4b-it-4bit", displayName: "Gemma 3 4B (vision)",
         maker: google, blurb: "Google's multimodal Gemma — a different vision voice.",
@@ -189,7 +191,7 @@ public struct MLXModel: Sendable, Equatable {
     // MARK: - Creative & NSFW (fiction / roleplay finetunes; non-reasoning)
 
     public static let cydonia24B = MLXModel(
-        id: "cydonia-24b", repoID: "mlx-community/Cydonia-24B-v3-4bit",
+        id: "cydonia-24b", repoID: "garrison/Cydonia-24B-v4.3-mlx-4Bit",
         displayName: "Cydonia 24B (writer)", maker: mistral, blurb: "Best-in-class creative & roleplay prose.",
         approximateSizeMB: 13_300, license: "Apache-2.0 (Mistral base)", runsOnMobile: false, group: .creative)
 
@@ -205,9 +207,9 @@ public struct MLXModel: Sendable, Equatable {
 
     /// Every curated model, in section order.
     public static let all: [MLXModel] = [
-        .qwen3_0_6B, .qwen3_1_7B, .qwen3_4B, .phi4Mini, .smolLM3_3B, .mistralSmall3,
-        .llama3_2_1B, .llama3_2_3B, .llama3_1_8B, .gptOSS20B, .gemma3_27B,
-        .qwen3VL_4B, .qwen3VL_8B, .gemma3VL_4B,
+        .qwen3_5_0_8B, .qwen3_5_2B, .phi4Mini, .smolLM3_3B, .ministral3_3B, .ministral3_8B,
+        .ministral3_14B, .gemma4_12B, .gptOSS20B, .gemma4_26B_A4B, .qwen3_8_27B,
+        .qwen3_5_4B, .qwen3_5_9B, .gemma3VL_4B,
         .josiefiedQwen3_4B, .josiefiedQwen3_8B, .huihuiQwen3_5_9B, .huihuiQwen3_5_27B,
         .qwen3_6_35B_moe, .llama3_1_8B_uncensored, .gemma3_12B_uncensored, .gptOSS20B_uncensored,
         .cydonia24B, .rocinante12B, .museWriter,
